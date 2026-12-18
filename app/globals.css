@@ -108,6 +108,28 @@ html {
   scroll-padding-top: 3.5rem;
 }
 
+@media (max-width: 1023px) {
+  [id="architecture"],
+  [id="teams"],
+  [id="company"],
+  [id="decisions"],
+  [id="auction"],
+  [id="score"] {
+    scroll-margin-top: calc(3.5rem + 35vh);
+  }
+  [id="concept"],
+  [id="dialogue"],
+  [id="details"] {
+    scroll-margin-top: 4rem;
+  }
+}
+
+/* Mobile-friendly range slider touch ergonomics */
+input[type="range"] {
+  touch-action: pan-y;
+  min-height: 24px;
+}
+
 /* Crisp underline reveal from left */
 .nav-link-rule {
   position: relative;
@@ -137,16 +159,31 @@ html {
 }
 
 .sx-rise {
+  will-change: transform, opacity;
   opacity: clamp(0.35, calc(0.25 + var(--sp, 1) * 1.45), 1);
-  transform: translate3d(0, calc((1 - clamp(0, calc(var(--sp, 1) * 1.85), 1)) * 20px), 0);
+  transform: translate3d(0, calc((1 - clamp(0, calc(var(--sp, 1) * 1.85), 1)) * 18px), 0);
 }
 
 .sx-parallax-up {
+  will-change: transform;
   transform: translate3d(0, calc(var(--sc, 0) * -14px), 0);
 }
 
 .sx-parallax-down {
+  will-change: transform;
   transform: translate3d(0, calc(var(--sc, 0) * 12px), 0);
+}
+
+@media (max-width: 767px) {
+  .sx-rise {
+    transform: translate3d(0, calc((1 - clamp(0, calc(var(--sp, 1) * 1.85), 1)) * 10px), 0);
+  }
+  .sx-parallax-up {
+    transform: translate3d(0, calc(var(--sc, 0) * -6px), 0);
+  }
+  .sx-parallax-down {
+    transform: translate3d(0, calc(var(--sc, 0) * 6px), 0);
+  }
 }
 
 .sx-rule-x {

@@ -373,7 +373,7 @@ export function SlideDealersAndFinance({
             zIndexRange={[1, 4]}
             style={{ pointerEvents: "none" }}
           >
-            <div className="whitespace-nowrap border border-[rgba(17,17,17,0.3)] bg-paper px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink dark:border-[rgba(237,235,230,0.3)] dark:bg-carbon dark:text-bone">
+            <div className="whitespace-nowrap border border-[rgba(17,17,17,0.3)] bg-paper px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-ink dark:border-[rgba(237,235,230,0.3)] dark:bg-carbon dark:text-bone sm:px-2 sm:py-1 sm:text-[10px]">
               <span className="text-red">
                 {telemetry.priceDelta >= 0 ? `+${telemetry.priceDelta}` : telemetry.priceDelta}%
               </span>{" "}
@@ -388,7 +388,7 @@ export function SlideDealersAndFinance({
             style={{ pointerEvents: "none" }}
           >
             <div
-              className={`whitespace-nowrap border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+              className={`whitespace-nowrap border px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider sm:px-2 sm:py-1 sm:text-[10px] ${
                 telemetry.isOverdraftRisk
                   ? "border-red bg-red text-bone"
                   : "border-ink bg-ink text-paper dark:border-bone dark:bg-bone dark:text-carbon"

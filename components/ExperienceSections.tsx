@@ -78,7 +78,9 @@ export function SplitStoryShowcase() {
       const nodes = slideRefs.current.filter(Boolean) as HTMLDivElement[];
       if (nodes.length < 2) return;
 
-      const midY = (window.innerHeight || 1) * 0.5;
+      const vh = window.innerHeight || 1;
+      const isMobile = window.innerWidth < 1024;
+      const midY = isMobile ? vh * 0.66 : vh * 0.5;
       const centers = nodes.map((n) => {
         const r = n.getBoundingClientRect();
         return r.top + r.height * 0.5;
@@ -123,7 +125,16 @@ export function SplitStoryShowcase() {
   }, []);
 
   const handleJumpSlide = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (window.innerWidth < 1024) {
+      const r = el.getBoundingClientRect();
+      const targetTop =
+        window.scrollY + r.top + r.height * 0.5 - window.innerHeight * 0.66;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    } else {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }, []);
 
   const model = EV_MODELS[evTier];
@@ -150,8 +161,8 @@ export function SplitStoryShowcase() {
       ref={splitRef}
       className="relative mx-auto max-w-[1440px] border-x border-[rgba(17,17,17,0.14)] pt-14 dark:border-[rgba(237,235,230,0.14)]"
     >
-      {/* FULL-BLEED STICKY 3D STAGE (Breaks the 50/50 vertical wall cleanly) */}
-      <div className="lg:sticky lg:top-14 lg:z-0 lg:h-[calc(100vh-3.5rem)] lg:w-full">
+      {/* STICKY 3D STAGE (Pinned below header on BOTH mobile and desktop so Slides 01–07 all animate!) */}
+      <div className="sticky top-14 z-20 w-full lg:sticky lg:top-14 lg:z-0 lg:h-[calc(100vh-3.5rem)]">
         <StoryStage3D
           activeSlide={activeSlide}
           onSlideChange={setActiveSlide}
@@ -160,13 +171,13 @@ export function SplitStoryShowcase() {
         />
       </div>
 
-      {/* FOREGROUND SCROLL OVERLAY — pointer-events-none lets hovers pass straight into WebGL */}
-      <div className="pointer-events-none relative z-10 lg:-mt-[calc(100vh-3.5rem)]">
+      {/* FOREGROUND SCROLL OVERLAY — native touch on mobile, transparent passthrough on desktop */}
+      <div className="pointer-events-auto relative z-10 bg-paper dark:bg-carbon lg:pointer-events-none lg:-mt-[calc(100vh-3.5rem)] lg:bg-transparent dark:lg:bg-transparent">
         {/* SLIDE 01: HERO EV PROTOTYPE */}
         <div
           id="hero"
           ref={registerSlide(0)}
-          className="flex flex-col justify-between px-6 pb-16 pt-8 sm:px-10 lg:min-h-[calc(100vh-3.5rem)] lg:pt-14"
+          className="flex flex-col justify-between px-5 pb-10 pt-6 sm:px-10 sm:pt-8 lg:min-h-[calc(100vh-3.5rem)] lg:pb-16 lg:pt-14"
         >
           {/* Quiet Left Hero Typography */}
           <motion.div
@@ -244,13 +255,19 @@ export function SplitStoryShowcase() {
           </dl>
         </div>
 
-        {/* SLIDE 02: ONE SERVER ARCHITECTURE */}
+        {/* SLIDE 02: HOW THE COMPETITION WORKS */}
         <div
           id="architecture"
           ref={registerSlide(1)}
-          className="flex min-h-[82vh] items-center px-6 py-16 sm:px-10"
+          className="flex items-center border-t border-[rgba(17,17,17,0.1)] px-5 py-12 sm:px-10 lg:min-h-[82vh] lg:border-t-0 lg:py-16 dark:border-[rgba(237,235,230,0.1)]"
         >
-          <div className="pointer-events-auto w-full max-w-[430px] bg-paper/95 py-2 dark:bg-carbon/95 lg:bg-transparent dark:lg:bg-transparent xl:max-w-[470px]">
+          <motion.div
+            initial={{ opacity: 0.72, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.36, ease: MECHANICAL_EASE }}
+            className="pointer-events-auto w-full max-w-[430px] bg-paper/95 py-2 dark:bg-carbon/95 lg:bg-transparent dark:lg:bg-transparent xl:max-w-[470px]"
+          >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
               02 / HOW THE COMPETITION WORKS
             </p>
@@ -277,7 +294,7 @@ export function SplitStoryShowcase() {
                     setServerMode(mIdx);
                     sceneState.serverMode = mIdx;
                   }}
-                  className={`p-3 text-left transition-colors duration-150 ${
+                  className={`p-2 sm:p-3 text-left transition-colors duration-150 ${
                     serverMode === idx
                       ? "bg-ink text-paper dark:bg-bone dark:text-carbon"
                       : "bg-transparent text-ink hover:bg-mist dark:text-bone dark:hover:bg-[#181816]"
@@ -309,16 +326,22 @@ export function SplitStoryShowcase() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* SLIDE 03: CEO · CFO · CTO · COO TEAM COCKPIT */}
         <div
           id="teams"
           ref={registerSlide(2)}
-          className="flex min-h-[82vh] items-center px-6 py-16 sm:px-10"
+          className="flex items-center border-t border-[rgba(17,17,17,0.1)] px-5 py-12 sm:px-10 lg:min-h-[82vh] lg:border-t-0 lg:py-16 dark:border-[rgba(237,235,230,0.1)]"
         >
-          <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
+          <motion.div
+            initial={{ opacity: 0.72, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.36, ease: MECHANICAL_EASE }}
+            className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]"
+          >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
               03 / TEAMS OF FOUR · EXECUTIVE ROLES
             </p>
@@ -384,16 +407,22 @@ export function SplitStoryShowcase() {
                 60M CLOCK // 0–10 READ · 10–20 PLAN · 20–30 BID · 30–35 LOCK
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* SLIDE 04: INSIDE EV FACTORY, SHARED SHELF & R&D LAB */}
         <div
           id="company"
           ref={registerSlide(3)}
-          className="flex min-h-[82vh] items-center px-6 py-16 sm:px-10"
+          className="flex items-center border-t border-[rgba(17,17,17,0.1)] px-5 py-12 sm:px-10 lg:min-h-[82vh] lg:border-t-0 lg:py-16 dark:border-[rgba(237,235,230,0.1)]"
         >
-          <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
+          <motion.div
+            initial={{ opacity: 0.72, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.36, ease: MECHANICAL_EASE }}
+            className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]"
+          >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
               04 / PRODUCTION &amp; RESOURCE MGMT
             </p>
@@ -497,16 +526,22 @@ export function SplitStoryShowcase() {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* SLIDE 05: 1,000 DEALERS & CFO CASH WATERFALL */}
         <div
           id="decisions"
           ref={registerSlide(4)}
-          className="flex min-h-[82vh] items-center px-6 py-16 sm:px-10"
+          className="flex items-center border-t border-[rgba(17,17,17,0.1)] px-5 py-12 sm:px-10 lg:min-h-[82vh] lg:border-t-0 lg:py-16 dark:border-[rgba(237,235,230,0.1)]"
         >
-          <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
+          <motion.div
+            initial={{ opacity: 0.72, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.36, ease: MECHANICAL_EASE }}
+            className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]"
+          >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
               05 / PRICING, SALES &amp; FINANCE
             </p>
@@ -579,16 +614,22 @@ export function SplitStoryShowcase() {
                 )}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* SLIDE 06: LIVE AUCTIONS, Q1–Q6 SHOCKS & STOCK EXCHANGE */}
         <div
           id="auction"
           ref={registerSlide(5)}
-          className="flex min-h-[82vh] items-center px-6 py-16 sm:px-10"
+          className="flex items-center border-t border-[rgba(17,17,17,0.1)] px-5 py-12 sm:px-10 lg:min-h-[82vh] lg:border-t-0 lg:py-16 dark:border-[rgba(237,235,230,0.1)]"
         >
-          <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
+          <motion.div
+            initial={{ opacity: 0.72, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.36, ease: MECHANICAL_EASE }}
+            className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]"
+          >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
               06 / MARKET CONDITIONS &amp; AUCTIONS
             </p>
@@ -600,7 +641,7 @@ export function SplitStoryShowcase() {
               rate hikes to safety recalls and live auditorium auctions.
             </p>
 
-            <div className="mt-5 grid grid-cols-3 divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
+            <div className="mt-5 grid grid-cols-2 divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon sm:grid-cols-3">
               {SIX_QUARTERS.map((item, idx) => (
                 <button
                   key={item.q}
@@ -650,16 +691,22 @@ export function SplitStoryShowcase() {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* SLIDE 07: 12-STEP QUARTER ENGINE, AUDIT GATE & 100-PT CHAMPIONSHIP */}
         <div
           id="score"
           ref={registerSlide(6)}
-          className="flex min-h-[82vh] items-center px-6 pb-24 pt-16 sm:px-10"
+          className="flex items-center border-t border-[rgba(17,17,17,0.1)] px-5 pb-16 pt-12 sm:px-10 lg:min-h-[82vh] lg:border-t-0 lg:pb-24 lg:pt-16 dark:border-[rgba(237,235,230,0.1)]"
         >
-          <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
+          <motion.div
+            initial={{ opacity: 0.72, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.36, ease: MECHANICAL_EASE }}
+            className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]"
+          >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
               07 / EVALUATION &amp; PRIZE DISTRIBUTION
             </p>
@@ -671,9 +718,12 @@ export function SplitStoryShowcase() {
               on a balanced 100-point rubric before announcing winners and awarding prizes on stage.
             </p>
 
-            <div className="mt-5 grid grid-cols-5 divide-x divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper text-center font-mono dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
-              {SCORE_WEIGHTS.map((w) => (
-                <div key={w.label} className="p-2">
+            <div className="mt-5 grid grid-cols-2 divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper text-center font-mono dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon sm:grid-cols-5 sm:divide-y-0">
+              {SCORE_WEIGHTS.map((w, wi) => (
+                <div
+                  key={w.label}
+                  className={`p-2 ${wi === SCORE_WEIGHTS.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}
+                >
                   <p className="text-sm font-semibold text-red">{w.pts}</p>
                   <p className="mt-0.5 text-[9px] uppercase tracking-tight text-muted dark:text-[#9E9B93]">
                     {w.label}
@@ -712,7 +762,7 @@ export function SplitStoryShowcase() {
                 AUDIT GATE: {auditApproved ? "APPROVED" : "HELD"}
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
