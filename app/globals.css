@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f4f3ef;
+  --bg-surface: #eae8e2;
+  --text-main: #111111;
+  --text-muted: #5a5852;
+  --hairline: rgba(17, 17, 17, 0.14);
+  --hairline-strong: rgba(17, 17, 17, 0.28);
+  --signal: #c81e1e;
+  --scroll: 0;
+  --vel: 0;
+}
+
+.dark {
+  --bg-canvas: #0f0f0e;
+  --bg-surface: #181816;
+  --text-main: #edebe6;
+  --text-muted: #9e9b93;
+  --hairline: rgba(237, 235, 230, 0.14);
+  --hairline-strong: rgba(237, 235, 230, 0.3);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  transition:
+    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Structural Swiss Architectural Surfaces (no glass blur, no shadows, no gradients) */
+.swiss-panel {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--hairline);
+}
+
+.swiss-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+}
+
+.hair-rule {
+  border-color: var(--hairline);
+}
+
+/* Preserve utility classes for secondary app routes (/register, /payment, /status, /admin) */
+.liquid-nav {
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.liquid-glass,
+.liquid-card {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 2px !important;
+  color: var(--text-main);
+}
+
+.liquid-pill {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px !important;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 border border-ink px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-ink transition-colors duration-200 dark:border-bone dark:text-bone;
+  border-radius: 0px;
+}
+
+.btn:hover {
+  @apply bg-ink text-paper dark:bg-bone dark:text-carbon;
+}
+
+.btn-solid {
+  @apply border-red bg-red text-bone hover:border-ink hover:bg-ink hover:text-paper dark:border-red dark:bg-red dark:text-bone dark:hover:border-bone dark:hover:bg-bone dark:hover:text-carbon;
+}
+
+.field {
+  @apply mt-1.5 w-full border border-line bg-paper px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-ink dark:border-white/15 dark:bg-carbon dark:text-bone dark:focus:border-bone;
+  border-radius: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #c81e1e;
+  outline-offset: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+}
+
+/* Crisp underline reveal from left */
+.nav-link-rule {
+  position: relative;
+}
+
+.nav-link-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-rule:hover::after {
+  transform: scaleX(1);
+}
+
+/* Non-clipping scroll-linked subtle choreography */
+[data-scroll-scene] {
+  --sp: 0.5;
+  --sc: 0;
+}
+
+.sx-rise {
+  opacity: clamp(0.35, calc(0.25 + var(--sp, 1) * 1.45), 1);
+  transform: translate3d(0, calc((1 - clamp(0, calc(var(--sp, 1) * 1.85), 1)) * 20px), 0);
+}
+
+.sx-parallax-up {
+  transform: translate3d(0, calc(var(--sc, 0) * -14px), 0);
+}
+
+.sx-parallax-down {
+  transform: translate3d(0, calc(var(--sc, 0) * 12px), 0);
+}
+
+.sx-rule-x {
+  transform-origin: left center;
+  transform: scaleX(clamp(0.1, calc(var(--sp, 1) * 1.45), 1));
+}
+
+.sx-rule-y {
+  transform-origin: top center;
+  transform: scaleY(clamp(0.1, calc(var(--sp, 1) * 1.4), 1));
+}
+
+.sx-marquee-fwd {
+  transform: translate3d(calc(var(--scroll, 0) * -220px), 0, 0);
+}
+
+.sx-marquee-rev {
+  transform: translate3d(calc(-160px + var(--scroll, 0) * 220px), 0, 0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+details[open] p {
+  animation: open 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  [data-scroll-scene] {
+    --sp: 1 !important;
+    --sc: 0 !important;
+  }
+  .sx-rise,
+  .sx-parallax-up,
+  .sx-parallax-down,
+  .sx-marquee-fwd,
+  .sx-marquee-rev,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

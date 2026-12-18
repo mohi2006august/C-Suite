@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Payment screenshots live under payments/{registrationId}/... and are
+    // uploaded/read strictly through server-side Firebase Admin SDK endpoints.
+    match /payments/{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Catch-all deny public access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
