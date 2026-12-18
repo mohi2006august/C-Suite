@@ -173,10 +173,10 @@ export function SplitStoryShowcase() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: MECHANICAL_EASE }}
-            className="pointer-events-auto max-w-[440px] pt-2 xl:max-w-[490px]"
+            className="pointer-events-auto max-w-[440px] pt-2 xl:max-w-[500px]"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted dark:text-[#9E9B93]">
-              01 / SIMULATION SPEC — GWD | VJIT
+              INTER-COLLEGE BUSINESS SIMULATION EVENT — GWD | VJIT
             </p>
 
             <h1 className="mt-4 font-display text-5xl font-bold leading-[0.94] tracking-[-0.04em] text-ink dark:text-bone sm:text-6xl xl:text-[4.75rem]">
@@ -184,13 +184,14 @@ export function SplitStoryShowcase() {
             </h1>
 
             <p className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight text-ink dark:text-bone">
-              60 electric vehicle companies inside one real-time market server.
+              Step into executive shoes. Experience what it takes to run a company firsthand.
             </p>
 
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted dark:text-[#9E9B93]">
-              Built for 400 students at once. Step into executive roles managing shared part
-              inventories, capital run-rates, dealer pricing curves, and live auctions across six
-              simulated quarters.
+              A two-day inter-college business simulation competition by <b>GWD | VJIT</b> where
+              teams of four run rival electric vehicle companies—making real calls across{" "}
+              <b>Finance, Marketing, Production, Pricing, Sales &amp; Resource Management</b>{" "}
+              alongside startup founder sessions, panels, and prizes.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -251,22 +252,22 @@ export function SplitStoryShowcase() {
         >
           <div className="pointer-events-auto w-full max-w-[430px] bg-paper/95 py-2 dark:bg-carbon/95 lg:bg-transparent dark:lg:bg-transparent xl:max-w-[470px]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-              02 / ONE SERVER ARCHITECTURE
+              02 / HOW THE COMPETITION WORKS
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-4xl">
-              Live Engine + Quarter Brain
+              Two days. Six quarters. Six core decisions.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted dark:text-[#9E9B93]">
-              Every laptop request clears one Front Door verification gate. Live Engine updates
-              finish within a second; the deterministic 12-Step Quarter Engine resolves all 60+
-              companies in 0.01s before holding at the Audit Gate.
+              Forget passive textbook cases. Every team runs a simulated EV business on a shared
+              live market—making real moves whose financial consequences clash head-to-head with
+              rival college teams every round.
             </p>
 
             <div className="mt-6 grid grid-cols-3 divide-x divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
               {[
-                { label: "LIVE ENGINE", sub: "1s / 0.03s SYNC" },
-                { label: "QUARTER BRAIN", sub: "0.01s RESOLVE" },
-                { label: "STANDBY NODE", sub: "60s BACKUP" },
+                { label: "LIVE MOVES", sub: "IN-ROUND ACTIONS" },
+                { label: "QUARTER CLASH", sub: "RIVAL MARKET SOLVE" },
+                { label: "FAIR AUDIT", sub: "JUDGED & BACKED UP" },
               ].map((m, idx) => (
                 <button
                   key={m.label}
@@ -296,9 +297,9 @@ export function SplitStoryShowcase() {
 
             <div className="mt-4 divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
               {[
-                ["LIVE ENGINE // 01", "Shared parts shelf, concurrent auctions, double-entry rupee ledger & team sync."],
-                ["QUARTER ENGINE // 02", "Deterministic 12-step batch solver across factory, R&D, dealers & exchange."],
-                ["AUDIT GATE // 03", "Admin inspects balance checks before publishing quarterly results to tables."],
+                ["SIX STRATEGIC CALLS", "Finance · Marketing · Production · Pricing · Sales · Resource Management."],
+                ["COMPETITIVE PRESSURE", "Supplier costs, customer demand & rival prices respond to every company's decisions."],
+                ["FOUNDERS & PRIZES", "Includes startup founder guest sessions, Q&A, panels, evaluation & awards."],
               ].map(([t, d]) => (
                 <div key={t} className="p-3.5">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-red">
@@ -319,14 +320,15 @@ export function SplitStoryShowcase() {
         >
           <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-              03 / TEAM COCKPIT · ROLE LOCK
+              03 / TEAMS OF FOUR · EXECUTIVE ROLES
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-4xl">
-              Four executives. Four PIN terminals.
+              Step into an executive seat.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted dark:text-[#9E9B93]">
-              All four teammates inspect every company screen in real time, while each 4-digit PIN
-              locks editing exclusively to the assigned seat owner.
+              Every team of four represents a single company. Assign one teammate to each seat—CEO
+              (Market), CFO (Finance), CTO (R&amp;D), and COO (Factory)—and coordinate decisions
+              live around one table.
             </p>
 
             <div className="mt-6 grid grid-cols-2 divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
@@ -393,14 +395,14 @@ export function SplitStoryShowcase() {
         >
           <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-              04 / GIGAFACTORY &amp; SHARED SHELF
+              04 / PRODUCTION &amp; RESOURCE MGMT
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-4xl">
-              Shared parts shelf to EV assembly
+              Manage scarce parts, lines &amp; R&amp;D
             </h2>
             <p className="mt-2 text-sm text-muted dark:text-[#9E9B93]">
-              A Premium EV requires <b>14× more batteries</b> than a Budget unit. Depleting the
-              local shelf drives prices +25% higher, with emergency import always +40%.
+              Balance scarce batteries, motors, chips, and assembly capacity across Budget, Middle,
+              or Premium EVs—while keeping fault rates and holding costs under control.
             </p>
 
             <div className="mt-5 grid grid-cols-3 divide-x divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
@@ -506,14 +508,14 @@ export function SplitStoryShowcase() {
         >
           <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-              05 / DEALER ELASTICITY &amp; CASH FLOOR
+              05 / PRICING, SALES &amp; FINANCE
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-4xl">
-              1,000 Dealers meet your Cash Waterfall
+              Win customers without draining cash
             </h2>
             <p className="mt-2 text-sm text-muted dark:text-[#9E9B93]">
-              Buyers tolerate pricing up to +10%; beyond +10%, orders drop steeply while fixed plant
-              outflows remain locked. Stress-test cash before locking your quarter.
+              Analyze how 1,000 simulated customers react to price changes while your CFO stress-tests
+              cash flow before loans, interest rates, or overdraft penalties squeeze liquidity.
             </p>
 
             <div className="mt-5 grid grid-cols-3 divide-x divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper font-mono dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
@@ -588,14 +590,14 @@ export function SplitStoryShowcase() {
         >
           <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-              06 / AUCTION HOUSE &amp; EXCHANGE
+              06 / MARKET CONDITIONS &amp; AUCTIONS
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-4xl">
-              Live escrow bids &amp; macro shocks
+              React to shocks &amp; outbid rivals live
             </h2>
             <p className="mt-2 text-sm text-muted dark:text-[#9E9B93]">
-              One lot per five teams opens live on the room projector. Bids inside the final 15
-              seconds extend the auction timer by 15s.
+              Shifting market conditions test every team across two days—from battery shortages and
+              rate hikes to safety recalls and live auditorium auctions.
             </p>
 
             <div className="mt-5 grid grid-cols-3 divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
@@ -659,14 +661,14 @@ export function SplitStoryShowcase() {
         >
           <div className="pointer-events-auto w-full max-w-[430px] xl:max-w-[470px]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-              07 / QUARTER CLOSE &amp; CHAMPIONSHIP
+              07 / EVALUATION &amp; PRIZE DISTRIBUTION
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-4xl">
-              12-step close, Audit Gate &amp; 100-pt Cup
+              Final evaluation, winners &amp; prizes
             </h2>
             <p className="mt-2 text-sm text-muted dark:text-[#9E9B93]">
-              Zero opaque AI. Deterministic accounting reconciles every balance sheet (`Worth +
-              Profit`) in 0.01s and waits at the Control Room Audit Gate before ranking the Top 3.
+              After Quarter 6 closes, every team’s accounts (Worth + Profit) are audited and ranked
+              on a balanced 100-point rubric before announcing winners and awarding prizes on stage.
             </p>
 
             <div className="mt-5 grid grid-cols-5 divide-x divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] bg-paper text-center font-mono dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] dark:bg-carbon">
@@ -733,15 +735,53 @@ export function ConceptManifestoExperience() {
     >
       <div className="mx-auto max-w-[1440px]">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red">
-          SIMULATION TIMETABLE // TWO-DAY MATRIX
+          EVENT OVERVIEW // ABOUT THE C-SUITE
         </p>
         <h2 className="sx-rise mt-3 max-w-4xl font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-ink dark:text-bone sm:text-5xl">
-          Six business quarters, unlocking new strategic instruments step by step
+          Experience business decision-making firsthand across two competitive days
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-muted dark:text-[#9E9B93]">
-          No competitor has to learn the full platform at 10 AM on Day 1. Complexity scales quarter
-          by quarter from factory basics to export races.
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted dark:text-[#9E9B93] sm:text-base">
+          Organised by <b>GWD | VJIT</b>, The C-Suite is a two-day inter-college business simulation
+          competition designed to challenge students to think like entrepreneurs and business
+          leaders—analysing situations, managing resources, developing strategies, and making
+          real decisions under competitive pressure.
         </p>
+
+        {/* Four Core Leadership Capabilities */}
+        <div className="mt-10 grid divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0">
+          {[
+            [
+              "01 // THINK LIKE LEADERS",
+              "Step into executive C-suite roles running a full company rather than solving abstract quizzes.",
+            ],
+            [
+              "02 // ANALYSE SITUATIONS",
+              "Respond to shifting market demand, competitor undercutting, supply shocks, and credit costs.",
+            ],
+            [
+              "03 // MANAGE RESOURCES",
+              "Balance capital budgets, production hours, parts inventory, R&D investments, and quality checks.",
+            ],
+            [
+              "04 // REAL-WORLD EXPOSURE",
+              "Engage directly with startup founders & industry professionals via guest sessions, Q&A & panels.",
+            ],
+          ].map(([head, body]) => (
+            <div key={head} className="p-6">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-red">
+                {head}
+              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted dark:text-[#9E9B93]">{body}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-16 font-mono text-[11px] uppercase tracking-[0.16em] text-red">
+          COMPETITION ROADMAP // TWO-DAY SIX-QUARTER SCHEDULE
+        </p>
+        <h3 className="mt-2 max-w-3xl font-display text-2xl font-bold tracking-[-0.03em] text-ink dark:text-bone sm:text-3xl">
+          Six quarters of business strategy—step by step across Day 1 &amp; Day 2
+        </h3>
 
         <div className="mt-10 grid divide-x divide-y divide-[rgba(17,17,17,0.14)] border border-[rgba(17,17,17,0.14)] dark:divide-[rgba(237,235,230,0.14)] dark:border-[rgba(237,235,230,0.14)] sm:grid-cols-2 lg:grid-cols-3">
           {SIX_QUARTERS.map((q) => (

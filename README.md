@@ -1,8 +1,20 @@
-# The C-Suite — Backend, Registration & UPI Payment System
+# The C-Suite — Inter-College Business Simulation Event
 
-Inter-College Business Simulation Event organised by **GWD | VJIT**.
+Organised by **GWD | VJIT**.
 
-## 1. Architecture Overview
+## About the Event
+
+**The C-Suite** is a two-day inter-college business simulation competition where students step into executive C-suite roles (`CEO`, `CFO`, `CTO`, `COO`) and experience what it takes to run a company firsthand.
+
+- **Teams of Four:** Each four-student team represents a competing electric-vehicle company inside a live simulated business environment.
+- **Six Core Decisions:** Teams manage strategic calls across **Finance, Marketing, Production, Pricing, Sales, and Resource Management** under shifting market conditions and competitor moves.
+- **Market Shocks & Auctions:** Across six business quarters spanning Day 1 and Day 2, teams react to supply shortages, rate hikes, demand surges, and live auditorium auctions.
+- **Founders & Industry Exposure:** Features guest sessions, interactive Q&A floors, and panel discussions with startup founders and industry professionals.
+- **Evaluation & Prizes:** Concludes with deterministic 100-point company evaluation (`Share Price 35 · Profit 25 · Sales 15 · Reputation 15 · Financial Health 10`), winner announcements, and prize distribution.
+
+---
+
+## 1. Web Platform & Backend Architecture
 
 - **Frontend**: Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, React Hook Form + Zod, Three.js (`@react-three/fiber`).
 - **Backend**: Next.js Route Handlers (`app/api/**`) powered strictly by **Firebase Admin SDK** (`firebase-admin`) for Cloud Firestore, Firebase Auth token verification, and private Firebase Cloud Storage.
